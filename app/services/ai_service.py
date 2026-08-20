@@ -1,6 +1,6 @@
 from app.core import ai_client
 from app.schemas import FeedbackRequest, BatchFeedbackRequest, FeedbackResponse
-from app.prompts import build_single_sentiment_prompt, build_batch_sentiment_prompt
+from app.prompts import build_sentiment_prompt
 from fastapi import HTTPException
 from google.genai import types
 
@@ -11,7 +11,7 @@ class AIService:
         if ai_client is None:
             raise HTTPException(status_code=500, detail="AI client is not initialized.")
 
-        prompt = build_single_sentiment_prompt(data)
+        prompt = build_sentiment_prompt(data)
 
         response = ai_client.models.generate_content(
             model="gemini-3.5-flash",
@@ -33,7 +33,7 @@ class AIService:
         if ai_client is None:
             raise HTTPException(status_code=500, detail="AI client is not initialized.")
 
-        prompt = build_batch_sentiment_prompt(data)
+        prompt = build_sentiment_prompt(data)
 
         response = ai_client.models.generate_content(
             model="gemini-3.5-flash",

@@ -8,9 +8,16 @@ class Sentiment(str, Enum):
     NEUTRAL = "neutral"
     MIXED = "mixed"
 
+class Theme(BaseModel):
+    theme: str
+    confidence: int
+    sentiment: str
+    
 
 class FeedbackResponse(BaseModel):
-    sentiment: Sentiment
+    overall_sentiment: Sentiment
     summary: str
     top_praises: list[str]
     top_concerns: list[str]
+    confidence: int
+    themes: list[Theme]
